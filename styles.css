@@ -1,0 +1,327 @@
+:root {
+  color-scheme: light;
+  --paper: #f3f2eb;
+  --ink: #101013;
+  --blue: #09c5df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+.poster {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 14px clamp(18px, 5vw, 38px) 12px;
+}
+
+.poster::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  inset: 0;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+.poster-nav {
+  z-index: 1;
+  padding: 0;
+  align-items: center;
+}
+
+.poster-nav .navbar-brand {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  display: block;
+  width: clamp(48px, 5vw, 64px);
+  height: clamp(48px, 5vw, 64px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.poster-nav .navbar-toggler {
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+.poster-nav .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.15rem rgb(16 16 19 / 25%);
+}
+
+.poster-nav .nav-link {
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 900;
+  line-height: 1;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.poster-nav .nav-link:hover,
+.poster-nav .nav-link:focus-visible {
+  color: var(--blue);
+}
+
+.content {
+  margin-block: auto;
+}
+
+.headline {
+  margin: clamp(48px, 10vh, 78px) 0 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.headline-main,
+.headline-accent {
+  display: block;
+  white-space: nowrap;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+
+.headline-main {
+  font-size: clamp(38px, 12.5vw, 94px);
+  line-height: 0.88;
+}
+
+.headline-accent {
+  margin-top: 4px;
+  color: var(--blue);
+  font-size: clamp(58px, 21vw, 128px);
+  line-height: 0.82;
+}
+
+.car {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: clamp(48px, 9vh, 76px) auto 0;
+  mix-blend-mode: multiply;
+}
+
+.votes {
+  margin: clamp(34px, 6vh, 52px) -0.04em 0;
+  color: var(--blue);
+  font-size: clamp(58px, 19vw, 110px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: perspective(700px) rotateX(20deg) skew(-7deg) scaleX(0.94);
+  transform-origin: center bottom;
+}
+
+.footer {
+  margin: 0 0 8px;
+  padding: 24px clamp(18px, 5vw, 38px);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(9px, 2.15vw, 14px);
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.highlights {
+  padding: clamp(56px, 10vw, 104px) clamp(18px, 5vw, 38px);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.highlights-inner {
+  width: min(100%, 768px);
+  margin-inline: auto;
+}
+
+.card-label {
+  margin: 0;
+  color: var(--blue);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.highlights-title {
+  margin: 10px 0 28px;
+  font-size: clamp(2.4rem, 11vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.highlights-title span {
+  color: var(--blue);
+}
+
+.card-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.highlight-card {
+  position: relative;
+  min-height: 210px;
+  padding: 24px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.highlight-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--blue);
+}
+
+.highlight-card-accent {
+  background: var(--blue);
+  color: var(--ink);
+}
+
+.highlight-card-accent .card-label {
+  color: var(--ink);
+}
+
+.card-number {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: rgb(16 16 19 / 45%);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.highlight-card-accent .card-number {
+  color: rgb(16 16 19 / 55%);
+}
+
+.highlight-card h3 {
+  margin: 28px 0 10px;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.card-description {
+  max-width: 28ch;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (max-width: 370px) {
+  .headline-main {
+    font-size: 11.8vw;
+  }
+
+  .votes {
+    font-size: 18vw;
+  }
+}
+
+@media (min-width: 700px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .poster-nav .brand-logo {
+    display: none;
+  }
+
+  .poster {
+    width: 100%;
+    padding-inline: clamp(18px, 4vw, 72px);
+  }
+
+  .content {
+    width: min(100%, 768px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 699px) {
+  .poster {
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .poster-nav .brand-name {
+    display: none;
+  }
+
+  .content {
+    margin: 0;
+  }
+
+  .headline {
+    margin-top: clamp(32px, 5vh, 44px);
+  }
+
+  .footer {
+    margin-top: 0;
+    padding-block: 20px 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .poster {
+    overflow: visible;
+  }
+
+  .headline {
+    width: min(calc(100vw - clamp(36px, 10vw, 76px)), 1600px);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .headline-main {
+    font-size: clamp(94px, 12vw, 190px);
+  }
+
+  .headline-accent {
+    font-size: clamp(128px, 14vw, 200px);
+  }
+}
